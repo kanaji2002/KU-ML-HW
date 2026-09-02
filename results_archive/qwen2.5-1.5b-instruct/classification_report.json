@@ -1,0 +1,372 @@
+{
+  "top_k=0,compression=False": {
+    "confusion_matrix": {
+      "SUPPORTS": {
+        "SUPPORTS": 0,
+        "REFUTES": 7,
+        "NOT ENOUGH INFO": 160
+      },
+      "REFUTES": {
+        "SUPPORTS": 0,
+        "REFUTES": 19,
+        "NOT ENOUGH INFO": 148
+      },
+      "NOT ENOUGH INFO": {
+        "SUPPORTS": 0,
+        "REFUTES": 10,
+        "NOT ENOUGH INFO": 156
+      }
+    },
+    "per_class": {
+      "SUPPORTS": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "REFUTES": {
+        "precision": 0.5277777777777778,
+        "recall": 0.11377245508982035,
+        "f1": 0.18719211822660098
+      },
+      "NOT ENOUGH INFO": {
+        "precision": 0.33620689655172414,
+        "recall": 0.9397590361445783,
+        "f1": 0.49523809523809526
+      }
+    },
+    "macro_f1": 0.2274767378215654
+  },
+  "top_k=0,compression=True": {
+    "confusion_matrix": {
+      "SUPPORTS": {
+        "SUPPORTS": 0,
+        "REFUTES": 7,
+        "NOT ENOUGH INFO": 160
+      },
+      "REFUTES": {
+        "SUPPORTS": 0,
+        "REFUTES": 19,
+        "NOT ENOUGH INFO": 148
+      },
+      "NOT ENOUGH INFO": {
+        "SUPPORTS": 0,
+        "REFUTES": 10,
+        "NOT ENOUGH INFO": 156
+      }
+    },
+    "per_class": {
+      "SUPPORTS": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "REFUTES": {
+        "precision": 0.5277777777777778,
+        "recall": 0.11377245508982035,
+        "f1": 0.18719211822660098
+      },
+      "NOT ENOUGH INFO": {
+        "precision": 0.33620689655172414,
+        "recall": 0.9397590361445783,
+        "f1": 0.49523809523809526
+      }
+    },
+    "macro_f1": 0.2274767378215654
+  },
+  "top_k=1,compression=False": {
+    "confusion_matrix": {
+      "SUPPORTS": {
+        "SUPPORTS": 99,
+        "REFUTES": 63,
+        "NOT ENOUGH INFO": 5
+      },
+      "REFUTES": {
+        "SUPPORTS": 6,
+        "REFUTES": 153,
+        "NOT ENOUGH INFO": 8
+      },
+      "NOT ENOUGH INFO": {
+        "SUPPORTS": 2,
+        "REFUTES": 75,
+        "NOT ENOUGH INFO": 89
+      }
+    },
+    "per_class": {
+      "SUPPORTS": {
+        "precision": 0.9252336448598131,
+        "recall": 0.592814371257485,
+        "f1": 0.7226277372262774
+      },
+      "REFUTES": {
+        "precision": 0.5257731958762887,
+        "recall": 0.9161676646706587,
+        "f1": 0.6681222707423581
+      },
+      "NOT ENOUGH INFO": {
+        "precision": 0.8725490196078431,
+        "recall": 0.536144578313253,
+        "f1": 0.664179104477612
+      }
+    },
+    "macro_f1": 0.6849763708154158
+  },
+  "top_k=1,compression=True": {
+    "confusion_matrix": {
+      "SUPPORTS": {
+        "SUPPORTS": 69,
+        "REFUTES": 91,
+        "NOT ENOUGH INFO": 7
+      },
+      "REFUTES": {
+        "SUPPORTS": 4,
+        "REFUTES": 145,
+        "NOT ENOUGH INFO": 18
+      },
+      "NOT ENOUGH INFO": {
+        "SUPPORTS": 0,
+        "REFUTES": 54,
+        "NOT ENOUGH INFO": 112
+      }
+    },
+    "per_class": {
+      "SUPPORTS": {
+        "precision": 0.9452054794520548,
+        "recall": 0.41317365269461076,
+        "f1": 0.575
+      },
+      "REFUTES": {
+        "precision": 0.5,
+        "recall": 0.8682634730538922,
+        "f1": 0.6345733041575492
+      },
+      "NOT ENOUGH INFO": {
+        "precision": 0.8175182481751825,
+        "recall": 0.6746987951807228,
+        "f1": 0.7392739273927393
+      }
+    },
+    "macro_f1": 0.6496157438500961
+  },
+  "top_k=3,compression=False": {
+    "confusion_matrix": {
+      "SUPPORTS": {
+        "SUPPORTS": 19,
+        "REFUTES": 133,
+        "NOT ENOUGH INFO": 15
+      },
+      "REFUTES": {
+        "SUPPORTS": 0,
+        "REFUTES": 155,
+        "NOT ENOUGH INFO": 12
+      },
+      "NOT ENOUGH INFO": {
+        "SUPPORTS": 0,
+        "REFUTES": 75,
+        "NOT ENOUGH INFO": 91
+      }
+    },
+    "per_class": {
+      "SUPPORTS": {
+        "precision": 1.0,
+        "recall": 0.11377245508982035,
+        "f1": 0.20430107526881722
+      },
+      "REFUTES": {
+        "precision": 0.42699724517906334,
+        "recall": 0.9281437125748503,
+        "f1": 0.5849056603773585
+      },
+      "NOT ENOUGH INFO": {
+        "precision": 0.7711864406779662,
+        "recall": 0.5481927710843374,
+        "f1": 0.6408450704225352
+      }
+    },
+    "macro_f1": 0.47668393535623693
+  },
+  "top_k=3,compression=True": {
+    "confusion_matrix": {
+      "SUPPORTS": {
+        "SUPPORTS": 13,
+        "REFUTES": 136,
+        "NOT ENOUGH INFO": 18
+      },
+      "REFUTES": {
+        "SUPPORTS": 0,
+        "REFUTES": 140,
+        "NOT ENOUGH INFO": 27
+      },
+      "NOT ENOUGH INFO": {
+        "SUPPORTS": 0,
+        "REFUTES": 64,
+        "NOT ENOUGH INFO": 102
+      }
+    },
+    "per_class": {
+      "SUPPORTS": {
+        "precision": 1.0,
+        "recall": 0.07784431137724551,
+        "f1": 0.14444444444444443
+      },
+      "REFUTES": {
+        "precision": 0.4117647058823529,
+        "recall": 0.8383233532934131,
+        "f1": 0.5522682445759369
+      },
+      "NOT ENOUGH INFO": {
+        "precision": 0.6938775510204082,
+        "recall": 0.6144578313253012,
+        "f1": 0.6517571884984025
+      }
+    },
+    "macro_f1": 0.44948995917292794
+  },
+  "top_k=5,compression=False": {
+    "confusion_matrix": {
+      "SUPPORTS": {
+        "SUPPORTS": 23,
+        "REFUTES": 116,
+        "NOT ENOUGH INFO": 28
+      },
+      "REFUTES": {
+        "SUPPORTS": 2,
+        "REFUTES": 139,
+        "NOT ENOUGH INFO": 26
+      },
+      "NOT ENOUGH INFO": {
+        "SUPPORTS": 0,
+        "REFUTES": 57,
+        "NOT ENOUGH INFO": 109
+      }
+    },
+    "per_class": {
+      "SUPPORTS": {
+        "precision": 0.92,
+        "recall": 0.1377245508982036,
+        "f1": 0.23958333333333334
+      },
+      "REFUTES": {
+        "precision": 0.44551282051282054,
+        "recall": 0.8323353293413174,
+        "f1": 0.5803757828810022
+      },
+      "NOT ENOUGH INFO": {
+        "precision": 0.6687116564417178,
+        "recall": 0.6566265060240963,
+        "f1": 0.662613981762918
+      }
+    },
+    "macro_f1": 0.49419103265908454
+  },
+  "top_k=5,compression=True": {
+    "confusion_matrix": {
+      "SUPPORTS": {
+        "SUPPORTS": 12,
+        "REFUTES": 120,
+        "NOT ENOUGH INFO": 35
+      },
+      "REFUTES": {
+        "SUPPORTS": 0,
+        "REFUTES": 138,
+        "NOT ENOUGH INFO": 29
+      },
+      "NOT ENOUGH INFO": {
+        "SUPPORTS": 0,
+        "REFUTES": 67,
+        "NOT ENOUGH INFO": 99
+      }
+    },
+    "per_class": {
+      "SUPPORTS": {
+        "precision": 1.0,
+        "recall": 0.0718562874251497,
+        "f1": 0.1340782122905028
+      },
+      "REFUTES": {
+        "precision": 0.4246153846153846,
+        "recall": 0.8263473053892215,
+        "f1": 0.5609756097560975
+      },
+      "NOT ENOUGH INFO": {
+        "precision": 0.6073619631901841,
+        "recall": 0.5963855421686747,
+        "f1": 0.601823708206687
+      }
+    },
+    "macro_f1": 0.4322925100844291
+  },
+  "top_k=10,compression=False": {
+    "confusion_matrix": {
+      "SUPPORTS": {
+        "SUPPORTS": 20,
+        "REFUTES": 77,
+        "NOT ENOUGH INFO": 70
+      },
+      "REFUTES": {
+        "SUPPORTS": 1,
+        "REFUTES": 115,
+        "NOT ENOUGH INFO": 51
+      },
+      "NOT ENOUGH INFO": {
+        "SUPPORTS": 0,
+        "REFUTES": 43,
+        "NOT ENOUGH INFO": 123
+      }
+    },
+    "per_class": {
+      "SUPPORTS": {
+        "precision": 0.9523809523809523,
+        "recall": 0.11976047904191617,
+        "f1": 0.2127659574468085
+      },
+      "REFUTES": {
+        "precision": 0.48936170212765956,
+        "recall": 0.688622754491018,
+        "f1": 0.572139303482587
+      },
+      "NOT ENOUGH INFO": {
+        "precision": 0.5040983606557377,
+        "recall": 0.7409638554216867,
+        "f1": 0.6000000000000001
+      }
+    },
+    "macro_f1": 0.4616350869764652
+  },
+  "top_k=10,compression=True": {
+    "confusion_matrix": {
+      "SUPPORTS": {
+        "SUPPORTS": 7,
+        "REFUTES": 116,
+        "NOT ENOUGH INFO": 44
+      },
+      "REFUTES": {
+        "SUPPORTS": 0,
+        "REFUTES": 122,
+        "NOT ENOUGH INFO": 45
+      },
+      "NOT ENOUGH INFO": {
+        "SUPPORTS": 0,
+        "REFUTES": 54,
+        "NOT ENOUGH INFO": 112
+      }
+    },
+    "per_class": {
+      "SUPPORTS": {
+        "precision": 1.0,
+        "recall": 0.041916167664670656,
+        "f1": 0.08045977011494253
+      },
+      "REFUTES": {
+        "precision": 0.4178082191780822,
+        "recall": 0.7305389221556886,
+        "f1": 0.5315904139433552
+      },
+      "NOT ENOUGH INFO": {
+        "precision": 0.5572139303482587,
+        "recall": 0.6746987951807228,
+        "f1": 0.6103542234332424
+      }
+    },
+    "macro_f1": 0.4074681358305134
+  }
+}

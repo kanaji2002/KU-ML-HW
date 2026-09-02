@@ -1,295 +1,141 @@
-# 2週間 Term Project：小規模なDeep Learning研究
-
-**科目：** 01204563 Advanced Machine Learning
-**担当教員：** Punpiti Piamsa-nga
-**期間：** 2週間
-
-## 1．プロジェクトの目的
-
-この課題では，小規模なDeep Learning研究を行います．
-
-単純に「最も高いAccuracyを出す」ことが目的ではありません．以下の研究プロセスを実施することが重要です．
-
-* 明確で検証可能なResearch Questionを設定する
-* 比較可能な実験を設計する
-* 実験結果を収集・分析する
-* 得られた結果から何が言えるのか，何が言えないのかを考察する
-
-モデルを1つだけ学習させてAccuracyを1つ報告するだけでは不十分です．
-
-## 2．研究テーマ
-
-以下の5つのTrackから1つを選択します．
-
-### Track A — Architecture and Representation
-
-モデル構造や表現方法の違いを研究します．
-
-例：
-
-* CNNはMLPより画像分類に有効か？
-* モデルのDepthやWidthを増加させると性能や学習過程はどう変化するか？
-* Raw Pixelと学習されたHidden Representationではどちらが有効か？
-
-実験例：
-
-* Baseline：MLPまたはLogistic Regression
-* 比較モデル：CNN
-* 評価：Learning Curve，Test Metric，誤分類例
-
-### Track B — Optimization and Training Behavior
-
-学習方法の違いを研究します．
-
-例：
-
-* Learning Rateは収束速度や安定性にどう影響するか？
-* Batch Sizeは固定されたTraining Budgetのもとで学習にどう影響するか？
-* Activation Functionによって学習過程は変化するか？
-
-ArchitectureとDatasetを固定し，1つのTraining Factorだけを変更して比較します．
-
-### Track C — Regularization and Generalization
-
-過学習や汎化性能について研究します．
-
-例：
-
-* DropoutはOverfittingを軽減するか？
-* Weight DecayはValidation Performanceを改善するか？
-* Model CapacityはTrain–Validation Gapにどう影響するか？
-
-Training CurveとValidation Curveを比較します．
-
-### Track D — Image Classification Workflow
-
-CNNを利用した画像分類を研究します．
-
-例：
-
-* Fashion-MNISTにはどの程度のCNN構造が必要か？
-* Data Augmentationは性能を改善するか？
-* CNNはどのような画像を誤分類するのか？
-
-Simple CNNをBaselineとして，ArchitectureまたはData Processingの1要素を変更して比較します．
-
-### Track E — Evidence-Grounded Deep Learning / LLM Workflow
-
-RetrievalやLLMを利用した小規模な研究を行います．
-
-例：
-
-* Retrievalによって回答のEvidence Supportは改善するか？
-* Retrieval後もどのようなClaimがUnsupportedになるか？
-* Chunk SizeやRetrieval Top-kはEvidence Qualityにどう影響するか？
-
-高価なAPIや検証不可能なLive Serviceには依存せず，再現可能な実験にする必要があります．
-
-## 3．推奨Dataset
-
-以下のDatasetが推奨されています．
-
-| Dataset                        | 主な用途                                   | 難易度 |
-| ------------------------------ | -------------------------------------- | --- |
-| Fashion-MNIST                  | MLP vs CNN，Architecture，Regularization | 低〜中 |
-| MNIST                          | CNN Structure，Representation           | 低   |
-| Seeds Dataset                  | MLP vs Classical Baseline              | 低   |
-| Cats vs Dogs                   | CNN，Error Analysis                     | 中〜高 |
-| CIFAR-10                       | CNN Architecture                       | 中〜高 |
-| Fixed Text/Evidence Collection | Retrieval / LLM                        | 中   |
-
-Datasetについて以下を明確にします．
-
-* Datasetの取得元
-* 利用License・Permission
-* Target
-* Features
-* Class Labels
-* Train / Validation / Test Split
-* Class Balance
-* Filteringの有無
-
-比較するモデルでは，可能な限り同じData Splitを使用します．
-
-## 4．研究プロセス
-
-### Step 1 — Research Question
-
-検証可能なResearch Questionを1つ設定します．
-
-弱い例：
-
-> CNNでFashion-MNISTを分類できるか？
-
-より良い例：
-
-> 2つ目のConvolutional Blockを追加すると，固定されたTraining Budgetのもとで，追加Parameter数に見合うだけValidation Accuracyが改善するか？
-
-### Step 2 — Hypothesis
-
-実験前に予想とその理由を設定します．
-
-例：
-
-> CNNはLocal Filterによって画像のSpatial Structureを保持し，同じParameterを異なる画像位置で再利用できるため，Fashion-MNISTではMLPより高い性能を示すと予想する．
-
-### Step 3 — Baseline
-
-比較対象となるBaselineを設定します．
-
-候補：
-
-* Majority Class
-* Logistic Regression
-* Small MLP
-* Simple CNN
-* Fixed Retrieval Strategy
-
-なぜそのBaselineが適切なのかも説明します．
-
-### Step 4 — Experimental Design
-
-以下を事前に決定します．
-
-* Independent Variable
-* Dependent Metrics
-* Controlled Variables
-* Training Budget
-* Random SeedまたはRepeated-Seed Plan
-* Final Modelの選択ルール
-
-基本的には**一度に変更する主要Factorは1つ**にします．
-
-### Step 5 — Implementation
-
-以下を記録します．
-
-* Framework / Version
-* Model Architecture
-* Activation Function
-* Loss Function
-* Optimizer
-* Learning Rate
-* Batch Size
-* Epoch数
-* Preprocessing
-* Data Augmentation
-* Hardware / Runtime Constraints
-
-### Step 6 — Evaluation
-
-Classificationの場合，Accuracyに加えて以下のうち最低1つを使用します．
-
-* Macro-F1
-* Per-class Recall
-* Confusion Matrix
-
-また，Learning CurveなどのTraining Traceも必要です．
-
-### Step 7 — Error Analysis
-
-誤分類やFailure Caseを分析します．
-
-最低5〜10件程度の具体例，またはClass・Failure Typeごとの体系的な分析を行います．
-
-### Step 8 — Limitations
-
-最低2つのLimitationについて考察します．
-
-例：
-
-* Datasetが小さい
-* Datasetに偏りがある
-* Data Leakageの可能性
-* 実験結果が不安定
-* Classごとの性能差
-* Baselineが弱い
-* Compute Resourceの制限
-* Metricが適切でない可能性
-* Dataset外へのGeneralizationが保証できない
-
-### Step 9 — Conclusion
-
-Research Questionに直接回答します．
-
-実験結果から，
-
-* Hypothesisを支持する
-* Hypothesisを弱める
-* 判断するにはEvidenceが不足している
-
-のいずれなのかを明確にします．
-
-## 5．スケジュール
-
-### Week 1 — Proposal
-
-1ページのProposalを提出します．
-
-内容：
-
-* Selected Track
-* Research Question
-* Hypothesis
-* Dataset / Data Split
-* Baseline
-* Proposed Comparison
-* Metrics
-* Expected Risks
-* Experiment Table
-
-### Week 2 — Final Submission
-
-以下を提出します．
-
-* 4〜6ページのResearch-style Report
-* 再現可能なNotebookまたはCode Repository
-* Figure / Table
-* 実行方法を説明するREADME
-* AIまたは外部コードを利用した場合の説明
-
-## 6．Report構成
-
-最終Reportは以下の構成にします．
-
-1. Title and Abstract
-2. Introduction
-3. Related Concept
-4. Dataset and Preprocessing
-5. Methods
-6. Results
-7. Error Analysis
-8. Discussion
-9. Limitations and Responsible-Use Considerations
-10. Conclusion
-11. References
-12. Appendix
-
-## 7．Reproducibility
-
-他の学生が実験を再現できるように，以下を記載します．
-
-* Data Source / Access方法
-* Environment / Framework Version
-* Random SeedまたはSeed List
-* Model Configuration
-* Training CommandまたはNotebook実行順序
-* Output Location
-* Metric Definitions
-* Main Resultを再現するためのCode
-
-## 8．評価基準
-
-| 評価項目                                    |     点数 |
-| --------------------------------------- | -----: |
-| Research Question / Hypothesis          |      4 |
-| Dataset / Split / Preprocessing         |      4 |
-| Baseline / Conceptual Justification     |      4 |
-| Experimental Design / Control Variables |      6 |
-| Implementation / Reproducibility        |      3 |
-| Results / Metrics / Learning Curves     |      4 |
-| Error Analysis / Limitations            |      3 |
-| Discussion / Evidence-based Conclusion  |      2 |
-| **合計**                                  | **30** |
-
-課題を長くすることよりも，**明確なResearch Question，Controlled Experiment，再現性，Evidenceに基づくConclusion**が重視されます．
+# Can Prompt Compression Offset the Cost of Increasing Retrieval Top-k?
+
+A small-scale RAG (Retrieval-Augmented Generation) research project for FEVER
+fact verification: BM25 retrieval (top-k ∈ {0, 1, 3, 5, 10}) × LLMLingua-2
+prompt compression (Off/On), evaluated on two frozen LLMs
+(Qwen2.5-0.5B-Instruct, Qwen2.5-1.5B-Instruct), fully local, no paid APIs.
+
+- **Full writeup:** [`Paper/report.pdf`](Paper/report.pdf) (source: `Paper/report.tex`)
+- **Research plan:** [`Strategy.md`](Strategy.md)
+- **Course assignment (context only):** [`ASSIGNMENT.md`](ASSIGNMENT.md)
+
+This file covers setup, how to reproduce every number and figure in the
+report, and the repository layout.
+
+## 1. Setup
+
+```bash
+python3 -m venv .venv          # or use your existing environment
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+> **Note:** an existing `.venv/` in this repo (if any) was built without
+> `transformers`/`datasets`/`rank_bm25`/`llmlingua` and cannot run the
+> pipeline. All experiments here were actually run under the system
+> `python3` that had these installed. If `python src/experiment.py` fails
+> with `ModuleNotFoundError`, create a fresh venv as above rather than
+> reusing `.venv/`.
+
+Hardware used: Apple M1, 16 GB RAM (LLM inference on the MPS backend,
+LLMLingua-2 on CPU). No CUDA GPU is required, but a full 5×2×500 sweep for
+one model takes roughly 20–90 minutes depending on model size.
+
+## 2. Reproducing the results
+
+```bash
+# 1. Build the fixed 500-claim stratified sample + per-claim candidate pools
+#    (cached to data/sampled_500.json after the first run).
+python src/dataset.py
+
+# 2. Pick a model in src/llm.py:
+#      MODEL_NAME = "Qwen/Qwen2.5-0.5B-Instruct"   # or
+#      MODEL_NAME = "Qwen/Qwen2.5-1.5B-Instruct"
+
+# 3. Run the full top_k x compression sweep for that model
+#    (500 claims x {0,1,3,5,10} x {Off,On} = 5,000 evaluations).
+#    This is resumable: if interrupted, re-running the same command
+#    picks up from the last completed (id, top_k, compression) triple
+#    instead of starting over.
+python src/experiment.py
+#   -> results/raw_results.jsonl
+#   -> results/summary.csv
+#   -> results/classification_report.json
+
+# 4. Error analysis (failure-type breakdown + >=10 concrete examples)
+python src/error_analysis.py --n 15
+#   -> results/error_analysis.md
+
+# 5. Archive this model's results before switching MODEL_NAME and
+#    repeating steps 2-4 for the other model:
+mkdir -p results_archive/<model-name>
+cp results/raw_results.jsonl results/summary.csv \
+   results/classification_report.json results/error_analysis.md \
+   results/run.log results_archive/<model-name>/
+```
+
+`results_archive/` already contains the completed runs for both models
+(`qwen2.5-0.5b-instruct/`, `qwen2.5-1.5b-instruct/`), so you can regenerate
+figures and the report without re-running the sweeps.
+
+### Regenerating figures and the report
+
+```bash
+python analyze/plots.py                  # -> analyze/figures/*.png (auto-copied to Paper/figures/)
+python analyze/make_pipeline_figure.py   # -> Paper/figures/pipeline_overview.{pdf,png}
+
+cd Paper
+pdflatex report.tex && pdflatex report.tex   # twice, for cross-references
+```
+
+If your LaTeX installation is missing `enumitem.sty` (as the one used for
+this project was), a local copy is already vendored at
+`Paper/enumitem.sty` — `pdflatex` picks it up automatically since it looks
+in the current directory first.
+
+### Pilot run (sanity check before a full sweep)
+
+```bash
+python src/experiment.py --n 8 --topk 0 --out results/pilot.jsonl
+```
+
+## 3. Repository layout
+
+```
+data/                        cached 500-claim sample + candidate pools (generated by src/dataset.py)
+src/
+  dataset.py                 FEVER loading, stratified sampling, candidate pools
+  retriever.py                BM25 ranking
+  compressor.py               LLMLingua-2 wrapper
+  llm.py                      verification model wrapper (MODEL_NAME switch here)
+  metrics.py                  per-sample scoring, confusion matrix, macro-F1
+  experiment.py                main evaluation loop + summary aggregation (resumable)
+  error_analysis.py            misclassification report generator
+results/                      current model's raw_results.jsonl, summary.csv, ...
+results_archive/
+  qwen2.5-0.5b-instruct/       frozen copy of the 0.5B sweep's results/
+  qwen2.5-1.5b-instruct/       frozen copy of the 1.5B sweep's results/
+analyze/
+  plots.py                     cross-model comparison figures
+  make_pipeline_figure.py      Figure 1 (pipeline overview) in the report
+  figures/                     generated PNGs
+Paper/
+  report.tex                   the report (source)
+  report.pdf                   the report (built)
+  figures/                     figures embedded in the report
+Strategy.md                    full research plan (mirrors the report's Methods section)
+ASSIGNMENT.md                  original course assignment description (context, not instructions)
+requirements.txt
+```
+
+## 4. Key findings (see `Paper/report.pdf` for full detail)
+
+- Qwen2.5-0.5B-Instruct collapses to a near-constant prediction (always
+  REFUTES once any evidence text is present) and cannot be used to study
+  top-k/compression effects — the model-scale extension to
+  Qwen2.5-1.5B-Instruct exists specifically to work around this.
+- For Qwen2.5-1.5B-Instruct, retrieval helps a lot (accuracy 0.35 → 0.68
+  going from top-k=0 to top-k=1), but accuracy *decreases* as top-k grows
+  further, driven by collapsing recall on the SUPPORTS class as distractor
+  documents accumulate.
+- LLMLingua-2 compression removes ~51% of input tokens at every top-k and,
+  for the 1.5B model at top-k≥5, its LLM-inference-time savings exceed its
+  own overhead (net latency reduction) — but it costs 2–4 accuracy points
+  at every condition tested.
+
+## 5. AI and external-code usage disclosure
+
+The code in `src/` and `analyze/`, and this report's Results/Error
+Analysis/Discussion/Conclusion text, were drafted interactively with Claude
+Code (Anthropic) from the computed results, then reviewed. Full disclosure
+is in `Paper/report.tex`, Appendix A.1.
